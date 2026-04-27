@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopping Bag | ATELIER</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-serif { font-family: 'Noto Serif', serif; }
+        .font-sans { font-family: 'Manrope', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "secondary-container": "#f5dfc8",
+                      "on-background": "#1a1c1c",
+                      "on-secondary-fixed": "#25190c",
+                      "on-secondary-container": "#726250",
+                      "secondary-fixed": "#f5dfc8",
+                      "on-primary-fixed": "#1c1b1b",
+                      "outline": "#747878",
+                      "surface": "#faf9f8",
+                      "outline-variant": "#c4c7c7",
+                      "surface-container-highest": "#e3e2e1",
+                      "surface-bright": "#faf9f8",
+                      "on-secondary-fixed-variant": "#534434",
+                      "surface-tint": "#5f5e5e",
+                      "tertiary-container": "#211a14",
+                      "error-container": "#ffdad6",
+                      "secondary": "#6c5c4a",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "inverse-surface": "#2f3130",
+                      "on-surface": "#1a1c1c",
+                      "on-primary-container": "#858383",
+                      "surface-container-low": "#f4f3f2",
+                      "on-tertiary-fixed": "#211a14",
+                      "surface-variant": "#e3e2e1",
+                      "primary": "#000000",
+                      "surface-container-high": "#e9e8e7",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed": "#e5e2e1",
+                      "on-primary-fixed-variant": "#474746",
+                      "surface-dim": "#dadad9",
+                      "on-error-container": "#93000a",
+                      "primary-container": "#1c1b1b",
+                      "tertiary-fixed-dim": "#d2c4b9",
+                      "background": "#faf9f8",
+                      "tertiary": "#000000",
+                      "on-surface-variant": "#444748",
+                      "inverse-on-surface": "#f1f0ef",
+                      "inverse-primary": "#c8c6c5",
+                      "surface-container": "#eeeeed",
+                      "on-tertiary-fixed-variant": "#4e453d",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#d8c3ad",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#eee0d5",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-container": "#8d8278"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-stone-50/80 dark:bg-stone-950/80 backdrop-blur-2xl shadow-[0_20px_40px_rgba(26,28,28,0.04)] dark:shadow-none">
+<nav class="flex justify-between items-center px-12 py-6 w-full">
+<div class="flex items-center gap-12">
+<a class="text-3xl font-serif font-bold tracking-tighter text-black dark:text-white uppercase" href="#">ATELIER</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-stone-500 dark:text-stone-400 font-sans uppercase tracking-widest text-xs hover:text-black dark:hover:text-white transition-all duration-300" href="Katalog.html">Shop</a>
+<a class="text-stone-500 dark:text-stone-400 font-sans uppercase tracking-widest text-xs hover:text-black dark:hover:text-white transition-all duration-300" href="#">New Arrivals</a>
+<a class="text-stone-500 dark:text-stone-400 font-sans uppercase tracking-widest text-xs hover:text-black dark:hover:text-white transition-all duration-300" href="#">Editorial</a>
+<a class="text-stone-500 dark:text-stone-400 font-sans uppercase tracking-widest text-xs hover:text-black dark:hover:text-white transition-all duration-300" href="#">Archive</a>
+<a class="text-stone-500 dark:text-stone-400 font-sans uppercase tracking-widest text-xs hover:text-black dark:hover:text-white transition-all duration-300" href="Home Page.html">The Atelier</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="scale-100 active:scale-95 transition-transform text-black dark:text-white">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button class="scale-100 active:scale-95 transition-transform text-black dark:text-white relative">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary text-on-primary text-[8px] w-3 h-3 rounded-full flex items-center justify-center font-bold">2</span>
+</button>
+<button class="scale-100 active:scale-95 transition-transform text-black dark:text-white">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+<header class="mb-16">
+<h1 class="font-serif text-5xl md:text-6xl tracking-tighter uppercase mb-4">Your Bag</h1>
+<p class="font-sans text-xs uppercase tracking-[0.2em] text-secondary">2 Items in your curated selection</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Cart Items List -->
+<div class="lg:col-span-8">
+<div class="flex flex-col gap-12">
+<!-- Item 1 -->
+<div class="group flex flex-col md:flex-row gap-8 pb-12 border-b border-outline-variant/15">
+<div class="w-full md:w-48 aspect-[3/4] bg-surface-container-highest overflow-hidden rounded-lg">
+<img alt="Silk Blouse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="high-end studio shot of a luxurious cream silk blouse draped over a minimalist mannequin, soft natural light, editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkExhVfqPR8g9Mva0fbxe_goaGoXJuKHEn0R55slognsWyOHmg8AfWRsmrgh9rWV_VO7R6Cg83-UdH4MgcGBmi1FNPI1jUN0OgJARtOZ_XTTRT24D6UC9lwCoAWNwugIsm0IVTmjF-PzuyWlFmhuWv7s_uriVGGcfFnwvItC8MEUJgCUUsFmeEna-HVrioMZkuyh3KGhK-s4RWy2TaO8151bkILR-p_LTDlFwmI0Jpm35HTsLma7yKXfXEuz__iNF41Iimz06ek3U"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-serif text-2xl tracking-tight mb-2">Raw Silk Wrap Blouse</h3>
+<p class="font-sans text-xs uppercase tracking-widest text-secondary mb-4">Ivory / Size Small</p>
+<div class="flex items-center gap-4 mt-6">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-1.5 gap-6">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+<span class="font-sans text-sm font-bold">1</span>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-sans font-bold text-lg tracking-tight">$420.00</p>
+<button class="mt-4 text-stone-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<div class="mt-8 flex gap-4">
+<button class="font-sans text-[10px] uppercase tracking-widest border-b border-black/10 hover:border-black transition-colors pb-1">Move to favorites</button>
+<button class="font-sans text-[10px] uppercase tracking-widest border-b border-black/10 hover:border-black transition-colors pb-1">Find in store</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="group flex flex-col md:flex-row gap-8 pb-12 border-b border-outline-variant/15">
+<div class="w-full md:w-48 aspect-[3/4] bg-surface-container-highest overflow-hidden rounded-lg">
+<img alt="Structured Trousers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="editorial fashion photography of charcoal grey high-waisted tailored wool trousers on a neutral background, architectural silhouette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRF2RQWpVryqTU8b5Dv_tt5_xfwcWRzUMlxKdE4TaqEvtz9XRNOgrIpxL0EIz9u4shzQGxYcG2QYJqvk-ZeQRM79aixd5M5nbWv54yPi0A3klrHQogGSajl0S6-uSC85VpDzK_eCJEqCrIOK_oRhZ6HhQz84Rj8_orwyz3RX2cgna8PqXXAvg260nsodSmk8ojc7G_jorib-cGVSr-LCgW3e2WDhvaXdR0-UHXSgq12Mczy1Jjvp9F1aSo1CrcXjO6362LF2FaoX0"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-serif text-2xl tracking-tight mb-2">Architectural Tailored Trouser</h3>
+<p class="font-sans text-xs uppercase tracking-widest text-secondary mb-4">Charcoal / Size 36</p>
+<div class="flex items-center gap-4 mt-6">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-1.5 gap-6">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+<span class="font-sans text-sm font-bold">1</span>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-sans font-bold text-lg tracking-tight">$680.00</p>
+<button class="mt-4 text-stone-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<div class="mt-8 flex gap-4">
+<button class="font-sans text-[10px] uppercase tracking-widest border-b border-black/10 hover:border-black transition-colors pb-1">Move to favorites</button>
+<button class="font-sans text-[10px] uppercase tracking-widest border-b border-black/10 hover:border-black transition-colors pb-1">Find in store</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Shipping Message -->
+<div class="mt-12 p-8 bg-surface-container-low rounded-xl flex items-center gap-6">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<p class="font-sans text-sm font-bold uppercase tracking-wider">Complimentary Express Shipping</p>
+<p class="font-sans text-xs text-secondary mt-1">Your order qualifies for premium carbon-neutral delivery.</p>
+</div>
+</div>
+</div>
+<!-- Summary Sidebar -->
+<div class="lg:col-span-4">
+<div class="sticky top-32 bg-surface-container-lowest p-10 rounded-xl shadow-[0_20px_40px_rgba(26,28,28,0.04)]">
+<h2 class="font-serif text-2xl tracking-tight mb-8">Summary</h2>
+<div class="space-y-6 mb-10">
+<div class="flex justify-between font-sans text-xs uppercase tracking-widest">
+<span class="text-secondary">Subtotal</span>
+<span class="font-bold">$1,100.00</span>
+</div>
+<div class="flex justify-between font-sans text-xs uppercase tracking-widest">
+<span class="text-secondary">Estimated Shipping</span>
+<span class="font-bold">Free</span>
+</div>
+<div class="flex justify-between font-sans text-xs uppercase tracking-widest">
+<span class="text-secondary">Duties &amp; Taxes</span>
+<span class="font-bold">Calculated at checkout</span>
+</div>
+<div class="pt-6 border-t border-outline-variant/15 flex justify-between items-baseline">
+<span class="font-serif text-lg">Total</span>
+<span class="font-sans text-2xl font-extrabold">$1,100.00</span>
+</div>
+</div>
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary py-5 rounded-full font-sans text-xs uppercase tracking-[0.2em] font-bold shadow-lg shadow-black/10 active:scale-[0.98] transition-all duration-300">
+                        Proceed to Checkout
+                    </button>
+<div class="mt-10 space-y-4">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined text-lg" data-icon="verified_user">verified_user</span>
+<span class="font-sans text-[10px] uppercase tracking-widest">Secure Payments Verified</span>
+</div>
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined text-lg" data-icon="sync">sync</span>
+<span class="font-sans text-[10px] uppercase tracking-widest">30-Day Aesthetic Returns</span>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="mt-12 pt-8 border-t border-outline-variant/15">
+<label class="font-sans text-[10px] uppercase tracking-widest text-secondary block mb-3">Promotional Code</label>
+<div class="flex gap-4">
+<input class="flex-1 bg-transparent border-b border-outline-variant/30 focus:border-primary outline-none py-2 font-sans text-sm transition-colors" placeholder="Enter code" type="text"/>
+<button class="font-sans text-[10px] uppercase tracking-widest font-bold">Apply</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Cross-sell Section -->
+<section class="mt-40">
+<h3 class="font-serif text-3xl tracking-tight mb-12">Complete the Look</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container mb-4 overflow-hidden rounded-lg">
+<img alt="Leather Bag" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="minimalist sculptural black leather handbag on a stone pedestal, soft architectural shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4AHE1HOep7oYuRLv24YQd_RPt6UFCZo3rxR14m1-Us0sAkKWDYRbClL3s4dfV8uwBOq6daeQZe0CGzd3LboaT7yoBJ867f8lu4Gc-8NEyoYO6gKW2NtywCEId3SnppsTUzuuX8ioEabVOTgDc0lC07w7W-lW5qD-pQa7UX5KSP5fO0eJ_bagLTs2y718r9NMdm9bhq8OIQF2v2iDksi4bZixmN5Zz5mJpG7c7APkha990Y6Amw5hTOjCnQDjFchM9vmJsJw9TzcE"/>
+</div>
+<p class="font-sans text-[10px] uppercase tracking-widest text-secondary mb-1">Accessories</p>
+<h4 class="font-serif text-sm mb-2">The Sculptural Tote</h4>
+<p class="font-sans text-sm font-bold">$1,250</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container mb-4 overflow-hidden rounded-lg">
+<img alt="Heels" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="high-end pointed toe stiletto heels in nude leather, clean studio background, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxPUQx62h0hW5v3hrzKMDmaN024-w7u4uJa3oDJEv1vV9zcND2wm_HU0e8AFa8rrBdiE5C8LpYMsEb79-3gAmcJ2U6k9yWBjmaii4mBURQ27Gh3n709e-AEdUFLKdwUUWoGP3gvhVVn5LAje8vIa933fW6fjtI1LPNNvit8Ue-su-RKv5Up2ZEGh2wpfqFKwZF3o5C9srvaznSEw8imHN4JUKuYaeJTG-gl_0uYIcpp9DWiPeqbZwyIc0sGwD7Rxs-xSfjUMQXkiE"/>
+</div>
+<p class="font-sans text-[10px] uppercase tracking-widest text-secondary mb-1">Footwear</p>
+<h4 class="font-serif text-sm mb-2">Pointed Leather Pump</h4>
+<p class="font-sans text-sm font-bold">$580</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container mb-4 overflow-hidden rounded-lg">
+<img alt="Jewelry" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="minimalist 18k gold chain necklace with organic texture, professional jewelry photography, macro detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCknJZU9saVsZXVJAuY_UufTQmAK13T1qtVxkgGdK5_0ntmEQExRrjvd4RHKhlAICRfq_L1V4dhvUJ6LmdB52B8E-Ys7QzF8s9GmgkMPTwh7l8A_E565WlKoOU6qL-wtc90L9_ia5vnG64-ii4FRiyVJfKy17E5z4J8pme6_25Y900J-Ni1UB9fdSO-Iu05m0alvhlWR1r3lHw6dAn8OSp4O_Dv04GEjjE3dcAQ3b5l4Zzle5MXB54pdoYF297xo7mmHm5dUMHZfbg"/>
+</div>
+<p class="font-sans text-[10px] uppercase tracking-widest text-secondary mb-1">Jewelry</p>
+<h4 class="font-serif text-sm mb-2">Gold Nexus Chain</h4>
+<p class="font-sans text-sm font-bold">$890</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container mb-4 overflow-hidden rounded-lg">
+<img alt="Belt" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="premium dark brown leather belt with gold buckle detail, soft lighting on refined texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDOjvovplLpyvTpSRDfqcu8LTUDbrjYvHbjbX-I-25DjMitBf4kg5myaVbNyflbq1ti_JGRFy4-fn55j2A4xssyZB0yh5OP1UPKYETU0LXpXtcCvBBPDLOdIC_i2ApeCj_o5yOR2-7EKG_4oT5s-m3RAkt2qQiOnW0P8Jh1A_IJPdcfcD7sz7cQTaP2PujJCmohDTGd9n4uC94Ul96gyaikJ8v7if_UNOdE-rYqjCGxCm2qh6ptDaUiSRXcCWwMju1c5ISJdWiHAs"/>
+</div>
+<p class="font-sans text-[10px] uppercase tracking-widest text-secondary mb-1">Accessories</p>
+<h4 class="font-serif text-sm mb-2">Signature Waisted Belt</h4>
+<p class="font-sans text-sm font-bold">$320</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-900 w-full block">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-24 w-full">
+<div class="space-y-8">
+<span class="font-serif italic text-xl text-stone-800 dark:text-stone-200">THE DIGITAL ATELIER.</span>
+<p class="font-sans text-[10px] uppercase tracking-[0.2em] text-stone-500 leading-relaxed">Defining the future of curated luxury since 2024.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-sans text-[10px] uppercase tracking-[0.2em] font-bold mb-4">Customer Care</h4>
+<a class="font-sans text-[10px] uppercase tracking-[0.2em] text-stone-500 hover:translate-x-1 transition-transform duration-300 hover:text-black dark:hover:text-white" href="#">Shipping &amp; Returns</a>
+<a class="font-sans text-[10px] uppercase tracking-[0.2em] text-stone-500 hover:translate-x-1 transition-transform duration-300 hover:text-black dark:hover:text-white" href="#">Contact Us</a>
+<a class="font-sans text-[10px] uppercase tracking-[0.2em] text-stone-500 hover:translate-x-1 transition-transform duration-300 hover:text-black dark:hover:text-white" href="#">Store Locator</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-sans text-[10px] uppercase tracking-[0.2em] font-bold mb-4">Company</h4>
+<a class="font-sans text-[10px] uppercase tracking-[0.2em] text-stone-500 hover:translate-x-1 transition-transform duration-300 hover:text-black dark:hover:text-white" href="#">Sustainability</a>
+<a class="font-sans text-[10px] uppercase tracking-[0.2em] text-stone-500 hover:translate-x-1 transition-transform duration-300 hover:text-black dark:hover:text-white" href="#">Privacy Policy</a>
+<a class="font-sans text-[10px] uppercase tracking-[0.2em] text-stone-500 hover:translate-x-1 transition-transform duration-300 hover:text-black dark:hover:text-white" href="#">Editorial</a>
+</div>
+<div class="space-y-8">
+<h4 class="font-sans text-[10px] uppercase tracking-[0.2em] font-bold mb-4">Newsletter</h4>
+<div class="flex border-b border-black/10 pb-2">
+<input class="bg-transparent border-none focus:ring-0 font-sans text-[10px] uppercase tracking-widest w-full" placeholder="Email Address" type="email"/>
+<button class="material-symbols-outlined text-sm" data-icon="east">east</button>
+</div>
+<p class="font-sans text-[10px] uppercase tracking-[0.2em] text-stone-400">© 2024 THE DIGITAL ATELIER. ALL RIGHTS RESERVED.</p>
+</div>
+</div>
+</footer>
+</body></html>
